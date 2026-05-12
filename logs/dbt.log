@@ -1,0 +1,30 @@
+[0m04:32:24.153427 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EDB8B0B750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EDB724A610>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EDB8B0B650>]}
+
+
+============================== 04:32:24.159727 | 36a6e5e1-a6fb-4d6a-8c75-0c438fc787e3 ==============================
+[0m04:32:24.159727 [info ] [MainThread]: Running with dbt=1.11.9
+[0m04:32:24.162826 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\marvi\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt init initiation_dbt', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m04:32:24.187995 [info ] [MainThread]: Creating dbt configuration folder at C:\Users\marvi\.dbt
+[0m04:32:24.192078 [debug] [MainThread]: Starter project path: E:\M2S1_GLSI\EntrepotDeDonnees\Perso-dbt\.venv\Lib\site-packages\dbt\include\starter_project
+[0m04:32:24.221522 [info ] [MainThread]: 
+Your new dbt project "initiation_dbt" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m04:32:24.223169 [info ] [MainThread]: Setting up your profile.
+[0m04:32:34.956828 [info ] [MainThread]: Profile initiation_dbt written to C:\Users\marvi\.dbt\profiles.yml using target's sample configuration. Once updated, you'll be able to start developing with dbt.
+[0m04:32:34.962349 [debug] [MainThread]: Command `dbt init` succeeded at 04:32:34.961339 after 11.05 seconds
+[0m04:32:34.964797 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EDB8ACE410>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EDB8AB5350>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EDB0CE0B50>]}
+[0m04:32:34.966859 [debug] [MainThread]: Flushing usage events
+[0m04:32:36.751931 [debug] [MainThread]: An error was encountered while trying to flush usage events

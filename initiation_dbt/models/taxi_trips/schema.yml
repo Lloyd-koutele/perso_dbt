@@ -1,0 +1,103 @@
+version: 2
+
+models: 
+  - name: transform
+    description: "Dataset des trajets en taxi jaune de New York au cours de l'annee 2024"
+    columns:
+      - name: tpep_pickup_datetime
+        description: :"La date et l'heure de la mise en service du compteur"
+        tests: 
+          - not_null
+      
+      - name: tpep_dropoff_datetime
+        description: "La date et l'heure de la mise hors service du compteur"
+        tests:
+          - not_null
+      
+      - name: trip_duration_minutes
+        description: "La duree du trajet en minutes"
+        tests:
+          - not_null
+
+      - name: trip_distance
+        description: "La distance du trajet en miles"
+        tests:
+          - not_null
+
+      - name: passenger_count
+        description: "Le nombre de passager dans le vehicule"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_to_be_between:
+              min_value: 1
+          - dbt_expectations.expect_column_value_to_be_of_type:
+              column_type: BIGINT
+
+      - name: payment_method
+        description: "Methode de paiement traduite"
+        tests:
+          - not_null
+          - accepted_values:
+             values: ["Credit card", "Cash"]
+      
+      - name: store_and_fwd_flag
+        description: "Indique si les donnees ont ete stockees et transmises en avant"
+        tests:
+          - not_null
+          - accepted_values:
+             values: ["N"]
+
+      - name: PULocationID
+        description: "Identifiant de la zone de depart du taxi"
+        tests:
+          - not_null
+
+      - name: DOLocationID
+        description: "Identifiant de la zone d'arrivee du taxi"
+        tests:
+          - not_null
+      
+      - name: fare_amount
+        description: "Le tarif temporel-kilometrique calcule par le compteur"
+        tests:
+          - not_null
+
+      - name: total_amount
+        description: "Le montant total du trajet"
+        tests:
+          - not_null
+      
+      - name: tip_amount
+        description: "Le montant du pourboire"
+        tests:
+          - not_null
+
+      - name: tolls_amount
+        description: "Le montant des péages paye lors du voyage"
+        tests:
+          - not_null
+          
+      - name: improvement_surcharge
+        description: "La surcharge pour l'amélioration de la qualité des services paye lors du voyage"
+        tests:
+          - not_null
+
+      - name: congestion_surcharge
+        description: "La surcharge pour la congestion paye lors du voyage"
+        tests:
+          - not_null
+      
+      - name: extra
+        description: "Les frais supplémentaires paye lors du voyage"
+        tests:
+          - not_null
+
+      - name: mta_tax
+        description: "La taxe MTA paye lors du voyage"
+        tests:
+          - not_null
+      
+      - name: airport_fee
+        description: "Le montant de la taxe aéroport paye lors du voyage"
+        tests:
+          - not_null
